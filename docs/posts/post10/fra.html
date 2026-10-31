@@ -6,9 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="to depict results from USB Oscilliscope">
+<meta name="description" content="using USB Oscilliscope (PicoScope 2204A)">
 
-<title>Frequency Response Analyzer – Kareem Nayfeh</title>
+<title>Matlab-Based Frequency-Response Analyzer – Kareem Nayfeh</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -139,10 +139,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <header id="title-block-header" class="quarto-title-block default page-columns page-full">
   <div class="quarto-title-banner page-columns page-full">
     <div class="quarto-title column-body">
-      <h1 class="title">Frequency Response Analyzer</h1>
+      <h1 class="title">Matlab-Based Frequency-Response Analyzer</h1>
                   <div>
         <div class="description">
-          to depict results from USB Oscilliscope
+          using USB Oscilliscope (PicoScope 2204A)
         </div>
       </div>
                 </div>
@@ -170,7 +170,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <section id="fra-to-display-custom-results-from-usb-oscilliscope-in-matlab" class="level1">
 <h1>FRA to Display Custom Results from USB Oscilliscope in Matlab</h1>
-<p>When utilizing the Picoscope 2204A, the picoscope app’s results can be difficult to understand and even exclude useful infortmation. This matlab interpreter ranges the frequencies of a forcing function automatically and allows for any data that the device retrieves to be used. In this case specifically, the following was output:</p>
+<p>When I was working on <a href="https://mechanicsandmachines.com/?p=780">this</a> paper, we needed to measure the frequency response of squeeze film dampers. To do this we chose the Picoscope 2204A.</p>
+<p>When utilizing the Picoscope 2204A, the picoscope app’s results can be difficult to understand and even exclude useful infortmation. This matlab interpreter ranges the frequencies of a forcing function automatically and allows for any data that the device retrieves to be used.</p>
+<p>In this case, it was useful to view the waveforms and have the ability to schedule the excitation multiple times with different parameters. For this particular setup, this is an example output:</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="fra.png" class="img-fluid figure-img"></p>
