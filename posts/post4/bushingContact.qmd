@@ -1,5 +1,5 @@
 ---
-title: "Automating 6DOF Bushing Contacts"
+title: "Locating Hertz Contacts"
 description: "Replacing expensive local contact models with automated 6DOF bushing connections in ANSYS Mechanical"
 last-edited: 2026-06-18
 favorite: true
@@ -176,6 +176,8 @@ rp2.CoordinateSystem = cs2
 To see the actual math behind this: (INSERT HERE)
 
 When it came to finding the center of the sphere, I recycled it from one of my older scripts before found out how to use CPython (numpy) in ansys mechanical so there are multiple technically not needed functions above that do smaller scale matrix operations.
+
+One of the larger difficulties when developing this code was when it camee to the element selection. Elements themselves as well as the nodes that make them up are each objects and remain consistent, but the faces (which is what we are applying loads to) are simple indexes. This means that I can always locate element with ID 145, but it is not specified whether face index 1, 2, or 3 are in line with directions. To overcome this, the code takes the cross products of the nodes' coordinates and compares these normal vectors with a user specified target vector.
 
 Because CPython is still technically in beta, there are many weird bugs when it comes to compiling these scripts. In this code specifically, I had to force various functions to be considered global so I could access them at all using `globals()['sphere_center'] = sphere_center`.
 

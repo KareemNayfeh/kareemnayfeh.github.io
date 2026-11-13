@@ -8,7 +8,7 @@
 
 <meta name="description" content="Replacing expensive local contact models with automated 6DOF bushing connections in ANSYS Mechanical">
 
-<title>Automating 6DOF Bushing Contacts – Kareem Nayfeh</title>
+<title>Locating Hertz Contacts – Kareem Nayfeh</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -139,7 +139,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <header id="title-block-header" class="quarto-title-block default page-columns page-full">
   <div class="quarto-title-banner page-columns page-full">
     <div class="quarto-title column-body">
-      <h1 class="title">Automating 6DOF Bushing Contacts</h1>
+      <h1 class="title">Locating Hertz Contacts</h1>
                   <div>
         <div class="description">
           Replacing expensive local contact models with automated 6DOF bushing connections in ANSYS Mechanical
@@ -335,6 +335,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-153"><a href="#cb1-153" aria-hidden="true" tabindex="-1"></a>rp2.CoordinateSystem <span class="op">=</span> cs2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>To see the actual math behind this: (INSERT HERE)</p>
 <p>When it came to finding the center of the sphere, I recycled it from one of my older scripts before found out how to use CPython (numpy) in ansys mechanical so there are multiple technically not needed functions above that do smaller scale matrix operations.</p>
+<p>One of the larger difficulties when developing this code was when it camee to the element selection. Elements themselves as well as the nodes that make them up are each objects and remain consistent, but the faces (which is what we are applying loads to) are simple indexes. This means that I can always locate element with ID 145, but it is not specified whether face index 1, 2, or 3 are in line with directions. To overcome this, the code takes the cross products of the nodes’ coordinates and compares these normal vectors with a user specified target vector.</p>
 <p>Because CPython is still technically in beta, there are many weird bugs when it comes to compiling these scripts. In this code specifically, I had to force various functions to be considered global so I could access them at all using <code>globals()['sphere_center'] = sphere_center</code>.</p>
 <p>If this code were to be used for a large amount of connections, I would recommend writing a function which sorts your selections into pairs based on centroid proximity and looping through these pairs with the above code.</p>
 
