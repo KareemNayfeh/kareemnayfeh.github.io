@@ -1,0 +1,17 @@
+---
+title: "Nanometer-Scale Motion for Precision Acoustic Sensor Calibration"
+description: "Using a flexure stage as well as a voice coil and FRA to achieve nanometer level calibration"
+last-edited: 2026-12-12
+favorite: true
+---
+
+# Nanometer-Scale Motion for Precision Acoustic Sensor Calibration
+
+To calibrate an acoustic sensor, we needed small, precise, controlled mechanical displacements. By using a flexure stage, voice coil actuator, and frequency response analyzer, calibration on the nanometer scale can be attained.
+
+The reason we used a flexure stage was to rely on elastic deformation which completely elimates sliding friction and inaccuracies given we provide the correct amount of load. The flexure stage was also designed keeping moment in mind so that the two branches both flex the saem amount during 'normal' displacement amounts. A voice coil generates force proportional to input current, utilizing this with the flexure stage allwos extrmeely small and precise displacements with no gearing or sliding.
+
+The FRA was coded entirely in matlab and can be found [here]. The reason to use a custom analyzer rather than the picoscope app was to allow and input and also get amplitude and phase over very specific frequencies.
+
+The matlab FRA now excites the system over some number of frequencies and records the sensor's amplitude/phase response. Through this mechanical design, the system creates a repeatable platform for precision displacements.
+
