@@ -1,6 +1,6 @@
 ---
-title: "3D Printed Flexure Stage For Calibration of an Acoustic Sensor"
-description: "Using a voice coil, capactitive gauge, and a 3D printed flexure stage to obtain 10 nanometer resolution"
+title: "3D-Printed Flexure Stage For Calibration of an Acoustic Sensor"
+description: "Using a voice coil, capactitive gauge, and a 3D-printed flexure stage to obtain 10 nanometer resolution"
 last-edited: 2026-12-12
 favorite: true
 ---
@@ -11,7 +11,7 @@ To calibrate an acoustic sensor, I needed to move a target with 10 nanometer res
 
 ![](flexureCAD.png)
 
-The midpoint of each blade is an inflection point meaning there is no moment at that location. By aligning the voice coil with that point, there is no reaction moment allowing the stage to move in a straight line (very little rotation). Additionally, the lack of bending moment at this inflection point allows for a screw hole as it is a very low stress region. A photo of the actual setup is shown below.
+The midpoint of each blade is an inflection point meaning there is no moment at that location. By aligning the voice coil with that point, there is no reaction moment, allowing the stage to move in a straight line with minimal rotation. Additionally, the lack of bending moment at this inflection point allows for a screw hole as it is a very low stress region. A photo of the actual setup is shown below.
 
 ![](actualFlexure.png)
 
@@ -19,6 +19,6 @@ Initially, the stage was run open loop making creep a major error source. The st
 
 ![](1221.png)
 
-A first step in designing a controller is to measure the bode plot from voice coil to cap gauge. To do this I used my ![matlab based frequency response analyzer](../post10/fra.qmd). The result is shown below.
+A first step in designing a controller is to measure the Bode plot from voice coil to cap gauge. To do this I used my [Matlab-based frequency response analyzer](../post10/fra.qmd). The result is shown below.
 
 ![](1220.png)
