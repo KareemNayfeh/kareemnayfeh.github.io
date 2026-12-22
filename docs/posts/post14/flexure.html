@@ -6,9 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Using a flexure stage as well as a voice coil and FRA to achieve nanometer level calibration">
+<meta name="description" content="Using a voice coil, capactitive gauge, and a 3D printed flexure stage to obtain 10 nanometer resolution">
 
-<title>Nanometer-Scale Motion for Precision Acoustic Sensor Calibration – Kareem Nayfeh</title>
+<title>3D Printed Flexure Stage For Calibration of an Acoustic Sensor – Kareem Nayfeh</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -104,10 +104,10 @@ ul.task-list li input[type="checkbox"] {
 <header id="title-block-header" class="quarto-title-block default page-columns page-full">
   <div class="quarto-title-banner page-columns page-full">
     <div class="quarto-title column-body">
-      <h1 class="title">Nanometer-Scale Motion for Precision Acoustic Sensor Calibration</h1>
+      <h1 class="title">3D Printed Flexure Stage For Calibration of an Acoustic Sensor</h1>
                   <div>
         <div class="description">
-          Using a flexure stage as well as a voice coil and FRA to achieve nanometer level calibration
+          Using a voice coil, capactitive gauge, and a 3D printed flexure stage to obtain 10 nanometer resolution
         </div>
       </div>
                 </div>
@@ -133,12 +133,16 @@ ul.task-list li input[type="checkbox"] {
 
 
 
-<section id="nanometer-scale-motion-for-precision-acoustic-sensor-calibration" class="level1">
-<h1>Nanometer-Scale Motion for Precision Acoustic Sensor Calibration</h1>
-<p>To calibrate an acoustic sensor, we needed small, precise, controlled mechanical displacements. By using a flexure stage, voice coil actuator, and frequency response analyzer, calibration on the nanometer scale can be attained.</p>
-<p>The reason we used a flexure stage was to rely on elastic deformation which completely elimates sliding friction and inaccuracies given we provide the correct amount of load. The flexure stage was also designed keeping moment in mind so that the two branches both flex the saem amount during ‘normal’ displacement amounts. A voice coil generates force proportional to input current, utilizing this with the flexure stage allwos extrmeely small and precise displacements with no gearing or sliding.</p>
-<p>The FRA was coded entirely in matlab and can be found [here]. The reason to use a custom analyzer rather than the picoscope app was to allow and input and also get amplitude and phase over very specific frequencies.</p>
-<p>The matlab FRA now excites the system over some number of frequencies and records the sensor’s amplitude/phase response. Through this mechanical design, the system creates a repeatable platform for precision displacements.</p>
+<section id="d-printed-flexure-stage-for-calibration-of-an-acoustic-sensor" class="level1">
+<h1>3D Printed Flexure Stage For Calibration of an Acoustic Sensor</h1>
+<p>To calibrate an acoustic sensor, I needed to move a target with 10 nanometer resolution over a range of hundreds of microns. The parts available on hand included a voice coil, a capacitive gauge, and a 3D printer. PLA has a modulus of 3 GPa and a yield strength of 30 MPa, making it easy to size the flexure blades using beam theory. The CAD for the setup is shown below with the flexure stage in lavendar.</p>
+<p><img src="flexureCAD.png" class="img-fluid"></p>
+<p>The midpoint of each blade is an inflection point meaning there is no moment at that location. By aligning the voice coil with that point, there is no reaction moment allowing the stage to move in a straight line (very little rotation). Additionally, the lack of bending moment at this inflection point allows for a screw hole as it is a very low stress region. A photo of the actual setup is shown below.</p>
+<p><img src="actualFlexure.png" class="img-fluid"></p>
+<p>Initially, the stage was run open loop making creep a major error source. The step responses in the following plot show that it creeps by up to 2% per second under constant load. To eliminate this, feedback control based on the cap gauge could be implemented. For now, this is not an issue because the distance from the outputs is being compared.</p>
+<p><img src="1221.png" class="img-fluid"></p>
+<p>A first step in designing a controller is to measure the bode plot from voice coil to cap gauge. To do this I used my <img src="../post10/fra.qmd" class="img-fluid" alt="matlab based frequency response analyzer">. The result is shown below.</p>
+<p><img src="1220.png" class="img-fluid"></p>
 
 
 <div class="last-edited">
